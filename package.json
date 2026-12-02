@@ -1,0 +1,14 @@
+{
+  "name": "meridian-planner",
+  "version": "0.1.0",
+  "description": "Plan a week of coaching sessions around client constraints.",
+  "type": "module",
+  "main": "src/planner.js",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}
