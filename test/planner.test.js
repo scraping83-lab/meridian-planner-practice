@@ -46,3 +46,10 @@ test("total minutes sum every scheduled session", () => {
   const { plan } = planWeek([session("Monday", "A", 45), session("Monday", "B", 30)]);
   assert.equal(totalMinutes(plan), 75);
 });
+
+test("business days exclude weekends and unknown days", async () => {
+  const { isBusinessDay } = await import("../src/planner.js");
+  assert.equal(isBusinessDay("Monday"), true);
+  assert.equal(isBusinessDay("Sunday"), false);
+  assert.equal(isBusinessDay("Someday"), false);
+});
