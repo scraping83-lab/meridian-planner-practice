@@ -46,3 +46,7 @@ test("total minutes sum every scheduled session", () => {
   const { plan } = planWeek([session("Monday", "A", 45), session("Monday", "B", 30)]);
   assert.equal(totalMinutes(plan), 75);
 });
+
+test("isWeekend handles every weekday", () => {
+  assert.equal(["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"].some(isWeekend), false);
+});
