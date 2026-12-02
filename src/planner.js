@@ -24,3 +24,7 @@ export function planWeek(sessions, options = {}) {
 export function totalMinutes(plan) {
   return Object.values(plan).flat().reduce((sum, session) => sum + session.minutes, 0);
 }
+
+export function isBusinessDay(day) {
+  return WEEKDAYS.includes(day) && !isWeekend(day);
+}
