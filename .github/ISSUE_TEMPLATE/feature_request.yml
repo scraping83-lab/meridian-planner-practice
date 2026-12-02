@@ -1,0 +1,29 @@
+name: Feature request
+description: A scheduling rule or option the planner should support.
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: The scheduling problem, not the solution.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What should the planner do?
+      description: The option, rule, or behaviour you would like, with an example call if possible.
+    validations:
+      required: true
+  - type: dropdown
+    id: urgency
+    attributes:
+      label: How often does this come up?
+      options:
+        - Every week
+        - Every month
+        - Once
+    validations:
+      required: true

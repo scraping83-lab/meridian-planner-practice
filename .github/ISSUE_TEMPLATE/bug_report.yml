@@ -1,0 +1,50 @@
+name: Bug report
+description: Something in the planner does not behave as documented.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "Thanks for taking the time to file a bug. Please fill in every section."
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the behaviour you saw.
+      placeholder: Saturday sessions were scheduled although allowWeekends was false.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Call planWeek with ...
+        2. Inspect the returned plan
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect to happen?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Output of `npm ls meridian-planner`, or the commit you are on.
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: dropdown
+    id: runtime
+    attributes:
+      label: Node.js version
+      options:
+        - 20
+        - 22
+        - 24
+        - other
+    validations:
+      required: true

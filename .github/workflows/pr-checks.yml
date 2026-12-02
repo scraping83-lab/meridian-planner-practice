@@ -1,0 +1,46 @@
+name: PR checks
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, edited, reopened, synchronize]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  title-and-labels:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate the pull request title
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          if echo "$TITLE" | grep -Eq '^(feat|fix|docs|style|refactor|test|chore|ci|perf)(\(.+\))?: .+'; then
+            echo "Title follows the type: summary format."
+          else
+            echo "::error::Title '$TITLE' must start with a type such as feat:, fix:, docs: or chore: followed by a space and a summary."
+            exit 1
+          fi
+      - name: Label by type
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const title = context.payload.pull_request.title;
+            const labels = { feat: "enhancement", fix: "bug", docs: "documentation", test: "testing" };
+            const prefix = title.split(":")[0].split("(")[0].trim();
+            const label = labels[prefix];
+            if (label) {
+              await github.rest.issues.addLabels({ ...context.repo, issue_number: context.issue.number, labels: [label] });
+            }
+      - name: Checklist on first open
+        if: github.event.action == 'opened'
+        uses: actions/github-script@v8
+        with:
+          script: |
+            await github.rest.issues.createComment({
+              ...context.repo,
+              issue_number: context.issue.number,
+              body: "Thanks for the pull request. Before review, please make sure:\n- [ ] the title follows `type: summary` (feat, fix, docs, chore, ...)\n- [ ] tests cover the change and `npm test` passes\n- [ ] the README is updated when behaviour changed\n- [ ] the checklist in the description is ticked"
+            });
